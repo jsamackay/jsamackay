@@ -1,0 +1,35 @@
+---
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'jsamackay',
+  description = 'Personal site of jsamackay — code, projects, and notes.',
+} = Astro.props;
+
+const pageTitle = title === 'jsamackay' ? title : `${title} — jsamackay`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <Nav />
+    <main class="flex-1 max-w-4xl mx-auto w-full px-6 py-12">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

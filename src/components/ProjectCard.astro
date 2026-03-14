@@ -1,0 +1,48 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  status: 'active' | 'archived' | 'wip';
+  slug: string;
+  tech?: string[];
+  url?: string;
+  repo?: string;
+}
+
+const { title, description, status, slug, tech = [], url, repo } = Astro.props;
+
+const statusColors: Record<string, string> = {
+  active:   'text-accent border-accent',
+  wip:      'text-yellow-400 border-yellow-400',
+  archived: 'text-muted border-muted',
+};
+---
+
+<article class="border border-border rounded p-5 hover:border-accent transition-colors group">
+  <a href={`/projects/${slug}`} class="block hover:no-underline">
+    <div class="flex items-start justify-between gap-4 mb-2">
+      <h2 class="text-text text-base font-semibold group-hover:text-accent transition-colors leading-snug">
+        {title}
+      </h2>
+      <span class={`text-xs border px-2 py-0.5 rounded shrink-0 ${statusColors[status]}`}>
+        {status}
+      </span>
+    </div>
+    <p class="text-muted text-sm leading-relaxed mb-3">{description}</p>
+    {tech.length > 0 && (
+      <div class="flex gap-2 flex-wrap mb-3">
+        {tech.map(t => (
+          <span class="text-xs text-muted border border-border px-2 py-0.5 rounded">
+            {t}
+          </span>
+        ))}
+      </div>
+    )}
+    {(url || repo) && (
+      <div class="flex gap-3 text-xs text-accent-dim" onclick="event.stopPropagation()">
+        {url && <a href={url} target="_blank" rel="noopener" class="hover:text-accent">[live]</a>}
+        {repo && <a href={repo} target="_blank" rel="noopener" class="hover:text-accent">[repo]</a>}
+      </div>
+    )}
+  </a>
+</article>

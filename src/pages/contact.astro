@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact" description="Get in touch with jsamackay.">
+  <header class="mb-10 pb-6 border-b border-border">
+    <p class="text-muted text-sm mb-2">$ ping jsamackay</p>
+    <h1 class="text-2xl font-bold text-accent">contact<span class="animate-pulse">_</span></h1>
+  </header>
+
+  <div class="prose">
+    <p>Best ways to reach me:</p>
+    <ul>
+      <li>
+        <strong>GitHub:</strong>{' '}
+        <a href="https://github.com/jsamackay" target="_blank" rel="noopener">
+          github.com/jsamackay
+        </a>
+      </li>
+      <li>
+        <strong>Email:</strong>{' '}
+        <a href="mailto:hello@jsamackay.com">hello@jsamackay.com</a>
+      </li>
+    </ul>
+    <p class="text-muted text-sm">
+      <!-- Update with your actual contact details in src/pages/contact.astro -->
+    </p>
+  </div>
+</BaseLayout>

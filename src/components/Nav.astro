@@ -1,0 +1,40 @@
+---
+const navLinks = [
+  { href: '/', label: '~' },
+  { href: '/blog', label: 'blog' },
+  { href: '/projects', label: 'projects' },
+  { href: '/experiments', label: 'experiments' },
+  { href: '/about', label: 'about' },
+];
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<nav class="border-b border-border py-4 px-6">
+  <div class="max-w-4xl mx-auto flex items-center justify-between">
+    <a href="/" class="text-accent font-bold text-lg hover:no-underline">
+      <span class="text-muted">jsamackay</span><span class="text-accent animate-pulse">_</span>
+    </a>
+    <ul class="flex gap-6 list-none m-0 p-0">
+      {navLinks.filter(l => l.href !== '/').map(link => (
+        <li>
+          <a
+            href={link.href}
+            class={`text-sm transition-colors hover:no-underline ${
+              isActive(link.href)
+                ? 'text-accent'
+                : 'text-muted hover:text-text'
+            }`}
+          >
+            {isActive(link.href) ? `> ${link.label}` : link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,18 @@
+services:
+  jsamackay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jsamackay
+    restart: unless-stopped
+    networks:
+      - localweb
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.jsamackay.rule=Host(`jsamackay.local.com`)"
+      - "traefik.http.routers.jsamackay.tls=true"
+      - "traefik.http.services.jsamackay.loadbalancer.server.port=80"
+
+networks:
+  localweb:
+    external: true

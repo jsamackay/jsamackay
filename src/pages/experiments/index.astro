@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const experiments: Array<{
+  title: string;
+  description: string;
+  href: string;
+  type: 'inline' | 'proxied';
+}> = [
+  // Add experiments here. For inline: href is a relative path like /experiments/my-thing
+  // For proxied: href is an absolute URL to the external container
+];
+---
+
+<BaseLayout title="Experiments" description="Code experiments and interactive demos by jsamackay.">
+  <header class="mb-10 pb-6 border-b border-border">
+    <p class="text-muted text-sm mb-2">$ ls experiments/</p>
+    <h1 class="text-2xl font-bold text-accent">experiments<span class="animate-pulse">_</span></h1>
+    <p class="text-muted text-sm mt-2 max-w-lg">
+      Interactive demos, prototypes, and code experiments.
+      Inline experiments run here; some proxy to separate containers.
+    </p>
+  </header>
+
+  {experiments.length === 0 ? (
+    <div class="border border-border rounded p-8 text-center">
+      <p class="text-muted mb-2">Nothing here yet.</p>
+      <p class="text-muted text-sm">
+        Add an inline experiment at <code class="text-accent-dim">src/pages/experiments/my-thing.astro</code>
+        or register a proxied one in this file.
+      </p>
+    </div>
+  ) : (
+    <div class="grid gap-4">
+      {experiments.map(exp => (
+        <a
+          href={exp.href}
+          class="block border border-border rounded p-5 hover:border-accent transition-colors group hover:no-underline"
+          target={exp.type === 'proxied' ? '_blank' : undefined}
+          rel={exp.type === 'proxied' ? 'noopener' : undefined}
+        >
+          <div class="flex items-start justify-between gap-4">
+            <h2 class="text-text font-semibold group-hover:text-accent transition-colors">
+              {exp.title}
+            </h2>
+            <span class="text-xs text-muted border border-border px-2 py-0.5 rounded shrink-0">
+              {exp.type}
+            </span>
+          </div>
+          <p class="text-muted text-sm mt-2">{exp.description}</p>
+        </a>
+      ))}
+    </div>
+  )}
+
+  <div class="mt-12 border border-border rounded p-5 text-sm">
+    <h2 class="text-accent mb-3 text-xs uppercase tracking-widest">how to add an experiment</h2>
+    <div class="text-muted space-y-2">
+      <p><strong class="text-text">Inline (vanilla JS / Astro component):</strong></p>
+      <p>Create <code class="text-accent-dim">src/pages/experiments/my-thing.astro</code> — it's automatically routed.</p>
+      <p class="mt-3"><strong class="text-text">Proxied (separate Docker container):</strong></p>
+      <p>Add Traefik labels to your container and register it in the <code class="text-accent-dim">experiments</code> array above.</p>
+    </div>
+  </div>
+</BaseLayout>

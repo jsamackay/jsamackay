@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const active   = projects.filter(p => p.data.status === 'active');
+const wip      = projects.filter(p => p.data.status === 'wip');
+const archived = projects.filter(p => p.data.status === 'archived');
+---
+
+<BaseLayout title="Projects" description="Projects built by jsamackay.">
+  <header class="mb-10 pb-6 border-b border-border">
+    <p class="text-muted text-sm mb-2">$ ls projects/</p>
+    <h1 class="text-2xl font-bold text-accent">projects<span class="animate-pulse">_</span></h1>
+    <p class="text-muted text-sm mt-2">{projects.length} project{projects.length !== 1 ? 's' : ''}</p>
+  </header>
+
+  {active.length > 0 && (
+    <section class="mb-10">
+      <h2 class="text-muted text-xs uppercase tracking-widest mb-4">active</h2>
+      <div class="flex flex-col gap-3">
+        {active.map(project => (
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            status={project.data.status}
+            slug={project.id}
+            tech={project.data.tech}
+            url={project.data.url}
+            repo={project.data.repo}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  {wip.length > 0 && (
+    <section class="mb-10">
+      <h2 class="text-muted text-xs uppercase tracking-widest mb-4">in progress</h2>
+      <div class="flex flex-col gap-3">
+        {wip.map(project => (
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            status={project.data.status}
+            slug={project.id}
+            tech={project.data.tech}
+            url={project.data.url}
+            repo={project.data.repo}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  {archived.length > 0 && (
+    <section>
+      <h2 class="text-muted text-xs uppercase tracking-widest mb-4">archived</h2>
+      <div class="flex flex-col gap-3">
+        {archived.map(project => (
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            status={project.data.status}
+            slug={project.id}
+            tech={project.data.tech}
+            url={project.data.url}
+            repo={project.data.repo}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  {projects.length === 0 && (
+    <p class="text-muted">No projects yet.</p>
+  )}
+</BaseLayout>

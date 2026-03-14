@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="About jsamackay — background, interests, and what I'm working on.">
+  <header class="mb-10 pb-6 border-b border-border">
+    <p class="text-muted text-sm mb-2">$ cat about.txt</p>
+    <h1 class="text-2xl font-bold text-accent">about<span class="animate-pulse">_</span></h1>
+  </header>
+
+  <div class="prose">
+    <h2>Hi, I'm jsamackay</h2>
+    <p>
+      Software engineer based in [location]. I work on [what you work on].
+      I've been writing code for [N] years and I'm still finding new ways to
+      make computers do interesting things.
+    </p>
+
+    <h2>What I work on</h2>
+    <p>
+      [Description of your work, projects, or area of focus. Edit this file at
+      <code>src/pages/about.astro</code> with your actual bio.]
+    </p>
+
+    <h2>Interests</h2>
+    <ul>
+      <li>Building local-first tools and self-hosted infrastructure</li>
+      <li>Board games and the math behind them</li>
+      <li>Systems programming</li>
+      <li>[Add your interests]</li>
+    </ul>
+
+    <h2>Currently</h2>
+    <p>
+      [What you're currently working on, learning, or exploring.]
+    </p>
+
+    <h2>Find me</h2>
+    <ul>
+      <li><a href="https://github.com/jsamackay" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </div>
+</BaseLayout>
