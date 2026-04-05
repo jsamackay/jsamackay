@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews', ({ data }) => !data.draft);
+  return reviews.map(review => ({
+    params: { slug: review.id },
+    props: { review },
+  }));
+}
+
+const { review } = Astro.props;
+const { Content } = await render(review);
+
+const categoryLabels: Record<string, string> = {
+  film:        '🎬 Film',
+  game:        '🎮 Game',
+  'board-game':'🃏 Board Game',
+  tv:          '📺 TV',
+};
+
+const scorePct = (review.data.score / 10) * 100;
+---
+
+<BaseLayout title={review.data.title} description={review.data.shortTake}>
+  <div style="max-width:680px; margin:0 auto; padding:4rem 2.5rem 6rem;">
+    <article>
+      <header style="margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--color-border);">
+        <a href="/reviews" class="text-muted hover:text-green transition-colors" style="font-size:0.85rem; display:inline-block; margin-bottom:1.5rem;">
+          ← Reviews
+        </a>
+        <div class="text-muted" style="font-size:0.65rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.75rem;">
+          {categoryLabels[review.data.category]}
+        </div>
+        <h1 class="font-serif text-text" style="font-size:2rem; font-weight:400; letter-spacing:-0.02em; line-height:1.15; margin-bottom:1.25rem;">
+          {review.data.title}
+        </h1>
+        <div class="flex items-center gap-3">
+          <span class="font-serif text-green" style="font-size:1.6rem; line-height:1;">{review.data.score}</span>
+          <span class="text-muted" style="font-size:0.8rem; margin-top:0.3rem;">/10</span>
+          <div class="score-bar" style="flex:1; max-width:120px;">
+            <div class="score-fill" style={`width:${scorePct}%`}></div>
+          </div>
+        </div>
+      </header>
+      <p class="text-muted" style="font-size:1rem; line-height:1.7; margin-bottom:2rem; font-style:italic;">{review.data.shortTake}</p>
+      <div class="prose" style="max-width:none;">
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

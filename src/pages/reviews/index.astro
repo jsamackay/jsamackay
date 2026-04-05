@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ReviewCard from '@/components/ReviewCard.astro';
+import { getCollection } from 'astro:content';
+
+const reviews = (await getCollection('reviews', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Reviews" description="Short takes on films, games, TV, and board games by James Mackay.">
+  <div style="max-width:900px; margin:0 auto; padding:4rem 2.5rem 2rem;">
+    <h1 class="font-serif text-text" style="font-size:2.5rem; font-weight:400; letter-spacing:-0.02em; margin-bottom:0.5rem;">Reviews</h1>
+    <p class="text-muted" style="font-size:0.95rem; line-height:1.6;">Short takes on films, games, TV, and board games.</p>
+  </div>
+
+  <div style="max-width:900px; margin:0 auto; padding:0 2.5rem 4rem;">
+    <!-- Filter tabs -->
+    <div class="filter-tabs" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem;">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="film">Films</button>
+      <button class="filter-btn" data-filter="game">Games</button>
+      <button class="filter-btn" data-filter="board-game">Board Games</button>
+      <button class="filter-btn" data-filter="tv">TV</button>
+    </div>
+
+    {reviews.length === 0 ? (
+      <p class="text-muted">No reviews yet. Check back soon.</p>
+    ) : (
+      <div class="reviews-grid" id="reviews-grid">
+        {reviews.map(review => (
+          <div data-category={review.data.category}>
+            <ReviewCard
+              title={review.data.title}
+              category={review.data.category}
+              shortTake={review.data.shortTake}
+              score={review.data.score}
+              slug={review.id}
+            />
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .filter-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: transparent;
+    color: var(--color-muted);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-family-sans);
+  }
+  .filter-btn:hover {
+    color: var(--color-text);
+    border-color: var(--color-muted);
+  }
+  .filter-btn.active {
+    color: var(--color-green);
+    border-color: var(--color-green-dim);
+    background: rgba(74, 222, 128, 0.13);
+  }
+
+  /* When grid has hidden items, reflow without gaps */
+  #reviews-grid > [data-category][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('#reviews-grid [data-category]');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter!;
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    });
+  });
+</script>

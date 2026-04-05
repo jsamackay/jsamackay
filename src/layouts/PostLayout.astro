@@ -11,36 +11,40 @@ interface Props {
 
 const { title, description, pubDate, tags = [], collection = 'blog' } = Astro.props;
 
-const dateStr = pubDate?.toLocaleDateString('en-US', {
+const dateStr = pubDate?.toLocaleDateString('en-GB', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 
-const backHref = collection === 'blog' ? '/blog' : '/projects';
-const backLabel = collection === 'blog' ? 'blog' : 'projects';
+const backHref  = collection === 'blog' ? '/blog' : '/projects';
+const backLabel = collection === 'blog' ? 'Blog' : 'Projects';
 ---
 
 <BaseLayout title={title} description={description}>
-  <article>
-    <header class="mb-8 pb-6 border-b border-border">
-      <a href={backHref} class="text-muted text-sm hover:text-accent mb-4 inline-block">
-        ← {backLabel}
-      </a>
-      <h1 class="text-2xl font-bold text-accent mb-2 mt-3">{title}</h1>
-      <div class="flex items-center gap-4 text-sm text-muted">
-        {dateStr && <time>{dateStr}</time>}
-        {tags.length > 0 && (
-          <div class="flex gap-2">
-            {tags.map(tag => (
-              <span class="text-accent-dim">#{tag}</span>
-            ))}
-          </div>
-        )}
+  <div style="max-width:680px; margin:0 auto; padding:4rem 2.5rem 6rem;">
+    <article>
+      <header style="margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--color-border);">
+        <a href={backHref} class="text-muted hover:text-green transition-colors" style="font-size:0.85rem; display:inline-block; margin-bottom:1.5rem;">
+          ← {backLabel}
+        </a>
+        <h1 class="font-serif text-text" style="font-size:2rem; font-weight:400; letter-spacing:-0.02em; line-height:1.15; margin-bottom:1rem;">
+          {title}
+        </h1>
+        <div class="flex items-center gap-4 text-muted" style="font-size:0.85rem;">
+          {dateStr && <time>{dateStr}</time>}
+          {tags.length > 0 && (
+            <div class="flex gap-2 flex-wrap">
+              {tags.map(tag => (
+                <span class="tag-neutral">{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </header>
+      <div class="prose" style="max-width:none;">
+        <slot />
       </div>
-    </header>
-    <div class="prose">
-      <slot />
-    </div>
-  </article>
+    </article>
+  </div>
 </BaseLayout>

@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
+import ReviewCard from '@/components/ReviewCard.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -11,36 +12,47 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 const projects = (await getCollection('projects'))
   .filter(p => p.data.featured)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const reviews = (await getCollection('reviews', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 ---
 
 <BaseLayout>
   <!-- Hero -->
-  <section class="mb-16">
-    <p class="text-muted text-sm mb-4">$ whoami</p>
-    <h1 class="text-3xl font-bold text-accent mb-4">jsamackay<span class="animate-pulse">_</span></h1>
-    <p class="text-text text-lg leading-relaxed max-w-2xl mb-6">
-      Software engineer. I build things, break things, and write about both.
-      This is where I keep notes, projects, and experiments.
+  <section style="position:relative; overflow:hidden; max-width:900px; margin:0 auto; padding:7rem 2.5rem 5rem;">
+    <!-- Decorative glow blob -->
+    <div style="position:absolute; top:0; right:-100px; width:500px; height:500px; background:radial-gradient(circle, rgba(74,222,128,0.06) 0%, transparent 70%); pointer-events:none;" aria-hidden="true"></div>
+
+    <div class="hero-tag">Software Developer</div>
+
+    <h1 class="font-serif text-text" style="font-size:clamp(2.8rem,6vw,4.5rem); line-height:1.08; letter-spacing:-0.02em; margin-bottom:1.5rem;">
+      I build things,<br>
+      <em class="text-green" style="font-style:italic;">break things,</em><br>
+      write about both.
+    </h1>
+
+    <p class="text-muted" style="max-width:520px; font-size:1.05rem; line-height:1.7; margin-bottom:2.5rem;">
+      Notes on software, side projects, board games, films, and whatever else is on my mind.
+      No algorithm. No newsletter. Just a corner of the internet that's mine and for me.
     </p>
-    <div class="flex gap-4 text-sm">
-      <a href="/blog" class="border border-accent text-accent px-4 py-2 rounded hover:bg-accent hover:text-bg transition-colors hover:no-underline">
-        read the blog →
-      </a>
-      <a href="/projects" class="border border-border text-muted px-4 py-2 rounded hover:border-accent hover:text-accent transition-colors hover:no-underline">
-        view projects
-      </a>
+
+    <div class="flex gap-4 flex-wrap">
+      <a href="/blog" class="btn btn-primary">Read the blog →</a>
+      <a href="/projects" class="btn btn-ghost">View projects</a>
     </div>
   </section>
 
-  <!-- Recent posts -->
+  <!-- Recent Posts -->
   {posts.length > 0 && (
-    <section class="mb-12">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-muted text-sm uppercase tracking-widest">recent posts</h2>
-        <a href="/blog" class="text-accent-dim text-xs hover:text-accent">all posts →</a>
+    <section style="max-width:900px; margin:0 auto; padding:3.5rem 2.5rem; border-top:1px solid var(--color-border);">
+      <div class="section-label">Writing</div>
+      <div class="flex items-baseline justify-between" style="margin-bottom:1.5rem;">
+        <h2 class="font-serif text-text" style="font-size:1.7rem; font-weight:400; letter-spacing:-0.02em;">Recent Posts</h2>
+        <a href="/blog" class="text-muted hover:text-green transition-colors" style="font-size:0.8rem;">All posts →</a>
       </div>
-      <div class="flex flex-col gap-3">
+      <div class="posts-grid">
         {posts.map(post => (
           <BlogCard
             title={post.data.title}
@@ -54,14 +66,15 @@ const projects = (await getCollection('projects'))
     </section>
   )}
 
-  <!-- Featured projects -->
+  <!-- Featured Projects -->
   {projects.length > 0 && (
-    <section>
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-muted text-sm uppercase tracking-widest">featured projects</h2>
-        <a href="/projects" class="text-accent-dim text-xs hover:text-accent">all projects →</a>
+    <section style="max-width:900px; margin:0 auto; padding:3.5rem 2.5rem; border-top:1px solid var(--color-border);">
+      <div class="section-label">Work</div>
+      <div class="flex items-baseline justify-between" style="margin-bottom:1.5rem;">
+        <h2 class="font-serif text-text" style="font-size:1.7rem; font-weight:400; letter-spacing:-0.02em;">Featured Projects</h2>
+        <a href="/projects" class="text-muted hover:text-green transition-colors" style="font-size:0.8rem;">All projects →</a>
       </div>
-      <div class="flex flex-col gap-3">
+      <div class="projects-grid-home">
         {projects.map(project => (
           <ProjectCard
             title={project.data.title}
@@ -71,6 +84,28 @@ const projects = (await getCollection('projects'))
             tech={project.data.tech}
             url={project.data.url}
             repo={project.data.repo}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Reviews -->
+  {reviews.length > 0 && (
+    <section style="max-width:900px; margin:0 auto; padding:3.5rem 2.5rem; border-top:1px solid var(--color-border);">
+      <div class="section-label">Reviews</div>
+      <div class="flex items-baseline justify-between" style="margin-bottom:1.5rem;">
+        <h2 class="font-serif text-text" style="font-size:1.7rem; font-weight:400; letter-spacing:-0.02em;">Recent Takes</h2>
+        <a href="/reviews" class="text-muted hover:text-green transition-colors" style="font-size:0.8rem;">All reviews →</a>
+      </div>
+      <div class="reviews-grid">
+        {reviews.map(review => (
+          <ReviewCard
+            title={review.data.title}
+            category={review.data.category}
+            shortTake={review.data.shortTake}
+            score={review.data.score}
+            slug={review.id}
           />
         ))}
       </div>

@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  category: 'film' | 'game' | 'board-game' | 'tv';
+  shortTake: string;
+  score: number;
+  slug: string;
+}
+
+const { title, category, shortTake, score, slug } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  film:        '🎬 Film',
+  game:        '🎮 Game',
+  'board-game':'🃏 Board Game',
+  tv:          '📺 TV',
+};
+
+const scorePct = (score / 10) * 100;
+---
+
+<a href={`/reviews/${slug}`} class="review-card" style="background:var(--color-surface); padding:1.4rem; display:flex; flex-direction:column; gap:0.5rem; text-decoration:none; transition:background 0.15s;">
+  <div class="text-muted" style="font-size:0.65rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;">
+    {categoryLabels[category]}
+  </div>
+  <h3 class="font-serif text-text" style="font-size:1rem; font-weight:400; letter-spacing:-0.01em; line-height:1.3;">
+    {title}
+  </h3>
+  <p class="text-muted" style="font-size:0.78rem; line-height:1.5; flex:1;">{shortTake}</p>
+  <div class="flex items-center gap-3" style="margin-top:0.4rem;">
+    <span class="font-serif text-green" style="font-size:1.4rem; line-height:1;">{score}</span>
+    <span class="text-muted" style="font-size:0.72rem; margin-top:0.3rem;">/10</span>
+    <div class="score-bar">
+      <div class="score-fill" style={`width:${scorePct}%`}></div>
+    </div>
+  </div>
+</a>
+
+<style>
+  .review-card:hover {
+    background: var(--color-surface2) !important;
+  }
+</style>

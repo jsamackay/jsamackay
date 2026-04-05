@@ -7,26 +7,27 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<BaseLayout title="Blog" description="Notes, devlogs, and writeups by jsamackay.">
-  <header class="mb-10 pb-6 border-b border-border">
-    <p class="text-muted text-sm mb-2">$ ls -t blog/</p>
-    <h1 class="text-2xl font-bold text-accent">blog<span class="animate-pulse">_</span></h1>
-    <p class="text-muted text-sm mt-2">{posts.length} post{posts.length !== 1 ? 's' : ''}</p>
-  </header>
+<BaseLayout title="Blog" description="Notes, devlogs, and writeups by James Mackay.">
+  <div style="max-width:900px; margin:0 auto; padding:4rem 2.5rem 2rem;">
+    <h1 class="font-serif text-text" style="font-size:2.5rem; font-weight:400; letter-spacing:-0.02em; margin-bottom:0.5rem;">Blog</h1>
+    <p class="text-muted" style="font-size:0.9rem;">{posts.length} post{posts.length !== 1 ? 's' : ''}</p>
+  </div>
 
-  {posts.length === 0 ? (
-    <p class="text-muted">No posts yet. Check back soon.</p>
-  ) : (
-    <div class="flex flex-col gap-3">
-      {posts.map(post => (
-        <BlogCard
-          title={post.data.title}
-          description={post.data.description}
-          pubDate={post.data.pubDate}
-          slug={post.id}
-          tags={post.data.tags}
-        />
-      ))}
-    </div>
-  )}
+  <div style="max-width:900px; margin:0 auto; padding:0 2.5rem 4rem;">
+    {posts.length === 0 ? (
+      <p class="text-muted">No posts yet. Check back soon.</p>
+    ) : (
+      <div class="posts-grid">
+        {posts.map(post => (
+          <BlogCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            slug={post.id}
+            tags={post.data.tags}
+          />
+        ))}
+      </div>
+    )}
+  </div>
 </BaseLayout>
