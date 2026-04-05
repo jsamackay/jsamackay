@@ -2,43 +2,46 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About" description="About jsamackay — background, interests, and what I'm working on.">
-  <header class="mb-10 pb-6 border-b border-border">
-    <p class="text-muted text-sm mb-2">$ cat about.txt</p>
-    <h1 class="text-2xl font-bold text-accent">about<span class="animate-pulse">_</span></h1>
-  </header>
+<BaseLayout title="About" description="About James Mackay — software engineer, background, interests, and what I'm working on.">
+  <div style="max-width:900px; margin:0 auto; padding:4rem 2.5rem 2rem;">
+    <h1 class="font-serif text-text" style="font-size:2.5rem; font-weight:400; letter-spacing:-0.02em;">James Mackay</h1>
+  </div>
 
-  <div class="prose">
-    <h2>Hi, I'm jsamackay</h2>
-    <p>
-      Software engineer based in [location]. I work on [what you work on].
-      I've been writing code for [N] years and I'm still finding new ways to
-      make computers do interesting things.
-    </p>
+  <div style="max-width:900px; margin:0 auto; padding:0 2.5rem 4rem;">
+    <div class="prose">
+      <h2>Hi, I'm James</h2>
+      <p>
+        Software developer based in Norwich, UK. I work on websites and systems.
+        I've been writing code for 23 years and I'm still finding new ways to
+        make computers do interesting things.
+      </p>
 
-    <h2>What I work on</h2>
-    <p>
-      [Description of your work, projects, or area of focus. Edit this file at
-      <code>src/pages/about.astro</code> with your actual bio.]
-    </p>
+      <h2>What I work on</h2>
+      <p>
+        [Description of your work, projects, or area of focus. Edit this file at
+        <code>src/pages/about.astro</code> with your actual bio.]
+      </p>
 
-    <h2>Interests</h2>
-    <ul>
-      <li>Building local-first tools and self-hosted infrastructure</li>
-      <li>Board games and the math behind them</li>
-      <li>Systems programming</li>
-      <li>[Add your interests]</li>
-    </ul>
+      <h2>Interests</h2>
+      <ul>
+        <li>Building local-first tools and self-hosted infrastructure</li>
+        <li>Board games and the math behind them</li>
+        <li>Systems programming</li>
+        <li>Video Games</li>
+        <li>Films</li>
+        <li>TV</li>
+      </ul>
 
-    <h2>Currently</h2>
-    <p>
-      [What you're currently working on, learning, or exploring.]
-    </p>
+      <h2>Currently</h2>
+      <p>
+        Small utility projects for myself and pushing myself outside of my comfort zone with the help of AI.
+      </p>
 
-    <h2>Find me</h2>
-    <ul>
-      <li><a href="https://github.com/jsamackay" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
+      <h2>Find me</h2>
+      <ul>
+        <li><a href="https://github.com/jsamackay" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
   </div>
 </BaseLayout>

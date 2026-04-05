@@ -25,4 +25,16 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+const reviews = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    category: z.enum(['film', 'game', 'board-game', 'tv']),
+    shortTake: z.string(),
+    score: z.number().min(1).max(10),
+    pubDate: z.coerce.date(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, projects, reviews };

@@ -12,54 +12,58 @@ const experiments: Array<{
 ];
 ---
 
-<BaseLayout title="Experiments" description="Code experiments and interactive demos by jsamackay.">
-  <header class="mb-10 pb-6 border-b border-border">
-    <p class="text-muted text-sm mb-2">$ ls experiments/</p>
-    <h1 class="text-2xl font-bold text-accent">experiments<span class="animate-pulse">_</span></h1>
-    <p class="text-muted text-sm mt-2 max-w-lg">
+<BaseLayout title="Experiments" description="Code experiments and interactive demos by James Mackay.">
+  <div style="max-width:900px; margin:0 auto; padding:4rem 2.5rem 2rem;">
+    <h1 class="font-serif text-text" style="font-size:2.5rem; font-weight:400; letter-spacing:-0.02em; margin-bottom:0.5rem;">Experiments</h1>
+    <p class="text-muted" style="font-size:0.95rem; line-height:1.6; max-width:520px;">
       Interactive demos, prototypes, and code experiments.
       Inline experiments run here; some proxy to separate containers.
     </p>
-  </header>
+  </div>
 
-  {experiments.length === 0 ? (
-    <div class="border border-border rounded p-8 text-center">
-      <p class="text-muted mb-2">Nothing here yet.</p>
-      <p class="text-muted text-sm">
-        Add an inline experiment at <code class="text-accent-dim">src/pages/experiments/my-thing.astro</code>
-        or register a proxied one in this file.
-      </p>
-    </div>
-  ) : (
-    <div class="grid gap-4">
-      {experiments.map(exp => (
-        <a
-          href={exp.href}
-          class="block border border-border rounded p-5 hover:border-accent transition-colors group hover:no-underline"
-          target={exp.type === 'proxied' ? '_blank' : undefined}
-          rel={exp.type === 'proxied' ? 'noopener' : undefined}
-        >
-          <div class="flex items-start justify-between gap-4">
-            <h2 class="text-text font-semibold group-hover:text-accent transition-colors">
-              {exp.title}
-            </h2>
-            <span class="text-xs text-muted border border-border px-2 py-0.5 rounded shrink-0">
-              {exp.type}
-            </span>
-          </div>
-          <p class="text-muted text-sm mt-2">{exp.description}</p>
-        </a>
-      ))}
-    </div>
-  )}
+  <div style="max-width:900px; margin:0 auto; padding:0 2.5rem 4rem;">
+    {experiments.length === 0 ? (
+      <div class="border border-border rounded-lg p-8 text-center" style="border-radius:0.6rem;">
+        <p class="text-muted" style="margin-bottom:0.5rem;">Nothing here yet.</p>
+        <p class="text-muted" style="font-size:0.85rem;">
+          Add an inline experiment at <code style="background:var(--color-surface); color:var(--color-green); padding:0.1rem 0.35rem; border-radius:3px; border:1px solid var(--color-border); font-family:monospace;">src/pages/experiments/my-thing.astro</code>
+          or register a proxied one in this file.
+        </p>
+      </div>
+    ) : (
+      <div class="projects-grid-home">
+        {experiments.map(exp => (
+          <a
+            href={exp.href}
+            class="project-card"
+            style="background:var(--color-surface); padding:1.6rem; text-decoration:none; display:flex; flex-direction:column; gap:0.7rem; transition:background 0.15s;"
+            target={exp.type === 'proxied' ? '_blank' : undefined}
+            rel={exp.type === 'proxied' ? 'noopener' : undefined}
+          >
+            <div class="flex items-start justify-between gap-4">
+              <h2 class="font-serif text-text" style="font-size:1.1rem; font-weight:400;">{exp.title}</h2>
+              <span class="stack-pill shrink-0">{exp.type}</span>
+            </div>
+            <p class="text-muted" style="font-size:0.85rem;">{exp.description}</p>
+          </a>
+        ))}
+      </div>
+    )}
 
-  <div class="mt-12 border border-border rounded p-5 text-sm">
-    <h2 class="text-accent mb-3 text-xs uppercase tracking-widest">how to add an experiment</h2>
-    <div class="text-muted space-y-2">
-      <p><strong class="text-text">Inline (vanilla JS / Astro component):</strong></p>
-      <p>Create <code class="text-accent-dim">src/pages/experiments/my-thing.astro</code> — it's automatically routed.</p>
-      <p class="mt-3"><strong class="text-text">Proxied (separate Docker container):</strong></p>
-      <p>Add Traefik labels to your container and register it in the <code class="text-accent-dim">experiments</code> array above.</p>
+    <div class="border border-border" style="margin-top:3rem; border-radius:0.6rem; padding:1.4rem 1.5rem;">
+      <div class="section-label" style="margin-bottom:0.75rem;">How to add an experiment</div>
+      <div class="text-muted" style="font-size:0.85rem; display:flex; flex-direction:column; gap:0.5rem;">
+        <p><strong class="text-text">Inline (vanilla JS / Astro component):</strong></p>
+        <p>Create <code style="background:var(--color-surface); color:var(--color-green); padding:0.1rem 0.35rem; border-radius:3px; border:1px solid var(--color-border); font-family:monospace;">src/pages/experiments/my-thing.astro</code> — it's automatically routed.</p>
+        <p style="margin-top:0.5rem;"><strong class="text-text">Proxied (separate Docker container):</strong></p>
+        <p>Add Traefik labels to your container and register it in the <code style="background:var(--color-surface); color:var(--color-green); padding:0.1rem 0.35rem; border-radius:3px; border:1px solid var(--color-border); font-family:monospace;">experiments</code> array above.</p>
+      </div>
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .project-card:hover {
+    background: var(--color-surface2) !important;
+  }
+</style>
